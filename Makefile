@@ -1,0 +1,48 @@
+.PHONY: setup install ingest run eval format lint clean help
+
+help:
+	@echo "Aviation RAG - Makefile Commands"
+	@echo "================================="
+	@echo "setup     - Initial setup (venv + deps)"
+	@echo "install   - Install dependencies only"
+	@echo "ingest    - Run data ingestion pipeline"
+	@echo "run       - Launch Streamlit interface"
+	@echo "eval      - Run evaluation (with judge)"
+	@echo "eval-fast - Run evaluation (no judge)"
+	@echo "format    - Format code (black + isort)"
+	@echo "lint      - Check code formatting"
+	@echo "clean     - Remove cache and temp files"
+
+setup:
+	./setup.sh
+
+install:
+	pip install --upgrade pip
+	pip install -r requirements.txt
+
+ingest:
+	python ingest.py
+
+run:
+	streamlit run app.py
+
+eval:
+	python src/evaluate.py
+
+eval-fast:
+	python src/evaluate.py --no-judge
+
+format:
+	black src/ app.py ingest.py
+	isort src/ app.py ingest.py
+
+lint:
+	black --check src/ app.py ingest.py
+	isort --check-only src/ app.py ingest.py
+
+clean:
+	find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+	find . -type f -name "*.pyc" -delete
+	find . -type f -name "*.pyo" -delete
+	find . -type d -name ".pytest_cache" -exec rm -rf {} + 2>/dev/null || true
+	find . -type d -name ".deepeval" -exec rm -rf {} + 2>/dev/null || true

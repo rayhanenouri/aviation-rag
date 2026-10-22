@@ -1,0 +1,387 @@
+{
+  "questions": 46,
+  "llm_generation": "groq/gpt-oss-120b",
+  "llm_judge": "gemini-3.5-flash",
+  "faithfulness": {
+    "mean": null,
+    "passed": 0,
+    "scored": 0
+  },
+  "answer_relevancy": {
+    "mean": null,
+    "passed": 0,
+    "scored": 0
+  },
+  "out_of_scope_refused": "5/6",
+  "in_scope_wrongly_refused": "14/40",
+  "per_question": [
+    {
+      "question": "When was EASA AD 2024-0038 issued and when did it become effective?",
+      "in_scope": true,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "Which AD does EASA AD 2024-0038 supersede?",
+      "in_scope": true,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What is the affected part in EASA AD 2024-0038?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The AD applies to galley assemblies identified by the following part numbers:\u202f601537 (including 601537\u2011XXXXXX),\u202f601539\u20111,\u202f601539\u2011101,\u202f601539\u2011201 and\u202f601539\u2011301,\u202f601557\u20111,\u202f601557\u2011301,\u202f601567 (including 601567\u20111,\u202f601567\u201120001,\u202f601567\u2011201,\u202f601567\u201120101,\u202f601567\u201120201,\u202f601567\u201120701,\u202f601567\u201121201,\u202f601567\u201121301,\u202f601567\u201121401,\u202f601567\u2011401), and, added by PAD\u202f23\u2011082R1,\u202f601858\u2011053101 and\u202f601891\u2011011001.\u202fThe AD also notes that installation of the part numbers\u202f6018A7\u2011000101\u202for\u202f6018C1",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What damage was found on galleys that prompted EASA AD 2024-0038?",
+      "in_scope": true,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What could happen if the galley condition in AD 2024-0038 is not corrected?",
+      "in_scope": true,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "For Group 1 aeroplanes under AD 2024-0038, when must the first GVI be done and how often after that?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The first General Visual Inspection (GVI) on a Group\u202f1 aeroplane must be performed **within 36\u202fmonths of the first installation of the affected part, or within 12\u202fmonths after 18\u202fAugust\u202f2021 (the effective date of EASA AD\u202f2021\u20110183), whichever occurs later**. After that initial inspection, **subsequent GVI\u2019s must be carried out at intervals not exceeding 6\u202fmonths** (with a possible deferral of the next GVI until 36\u202fmonths after a repair, after which the 6\u2011month interval resumes)\u3010Inspection(s) \u2013 paragraph (1)\u3011.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "Under AD 2024-0038, how long can the next GVI be deferred after an intermediate repair?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The next General Visual Inspection (GVI) may be deferred for up to **36\u202fmonths** after the intermediate repair.\u3010Context: \u201cthe next GVI as required by paragraph (1) of this AD can be deferred until 36 months after that repair.\u201d\u3011",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What is the terminating action for the repetitive inspections in AD 2024-0038?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The terminating action is to modify the aeroplane (or the affected part) in accordance with the instructions of the applicable modification Service Bulletin; that modification ends the required repetitive inspections.\u3010source: AD\u202f2024\u20110038, terminating\u2011action paragraph for Group\u202f1 aeroplanes \u2013 modification SB constitutes terminating action for the repetitive inspection of structure\u3011",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "Which engines are covered by EASA AD 2026-0161?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The AD applies to CFM\u202f56\u20117B engines\u202f\u3010Regulation (EU)\u202f2018/1139, Article\u202f71 exemption, Design Approval Holder\u2019s Name: CFM\u202fINTERNATIONAL\u202fS.A.; Type/Model designation(s): CFM56\u20117B engines\u3011.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "On which aircraft are the engines in AD 2026-0161 installed?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The CFM56\u20117B series engines covered by AD\u202f2026\u20110161 are installed on Boeing\u202f737\u2011600, 737\u2011700, 737\u2011800, 737\u2011900 and 737\u2011900ER aircraft (and potentially other types)\u3010source: provided context, paragraph listing applicable aircraft\u3011.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "Which ADs are superseded by EASA AD 2026-0161?",
+      "in_scope": true,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What inspection method is now required for locations C1 and C2 of the LPT rear frame?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The required inspection method for locations\u202fC1\u202fand\u202fC2\u202fof the LPT rear frame is an **FPI (Fluorescent Penetrant Inspection) inspection**.\u202f\u3010EASA AD\u202f2026\u20110135, page\u202f3\u3011",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "Under AD 2026-0161, what must be done if the cycles of an LPT rear frame are unknown?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "If the total cycles on an LPT rear frame (since new or since the last FPI/ECI) are unknown, the AD requires that the rear frame be inspected or replaced **before the earlier of 10 engine cycles or 1\u202fmonth after the AD\u2019s effective date**, and that the applicable limitation be entered into the aircraft\u2019s maintenance program (AMP) to satisfy paragraph\u202f4 of the AD.\u3010Document: AD\u202f2026\u20110161, Mandatory Inspections and Replacement of Life\u2011Limited Parts, paragraph\u202f(2)\u3011",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "By when must the AMP be revised under AD 2026-0161?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The approved Aircraft Maintenance Programme must be revised **within 12\u202fmonths after the effective date of AD\u202f2026\u20110161**.\u3010EASA AD No.:\u202f2026\u20110161, paragraph\u202f(4)\u3011",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "Under AD 2026-0161, what is the maximum interval for the FPI after a previous ECI of C1 and C2?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The FPI inspection must be performed at intervals no greater than the ECI\u2011inspection intervals specified in the previous ALS, and in any case must not exceed **4\u202f700 flight cycles** after the prior inspection.\u3010EASA AD No.:\u202f2026\u20110161, page\u202f3\u3011",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What is the effective date of EASA AD 2026-0161?",
+      "in_scope": true,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "Which aircraft and serial numbers does EASA AD 2026-0145R1 apply to?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "EASA AD\u202f2026\u20110145R1 applies to the following Airbus aircraft models:\n\n- A320\u2011253N, A320\u2011271N, A320\u2011272N  \n- A321\u2011111, A321\u2011112, A321\u2011131, A321\u2011211, A321\u2011212, A321\u2011213, A321\u2011231, A321\u2011232  \n- A321\u2011251N, A321\u2011251NX, A321\u2011252N, A321\u2011252NX, A321\u2011253N, A321\u2011253NX  \n- A321\u2011271N, A321\u2011271NX, A321\u2011272N, A321\u2011272NX  \n\nThe AD applies to **all manufacturer serial numbers** of these aircraft types. \u3010EASA AD No.:\u202f2026\u20110145R1, page\u202f3 of\u202f4\u3011",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What unsafe condition led to EASA AD 2026-0145R1?",
+      "in_scope": true,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "Which Falcon 7X aeroplanes are Group 2 in AD 2026-0145R1?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "Group\u202f2 aeroplanes are those equipped with a galley that was initially installed as an affected part on the aircraft during production or later in service in accordance with the applicable Airbus service\u202f\u2014\u202fi.e., any Falcon\u202f7X that has such a galley installed as an affected part (EASA AD\u202f2026\u20110145R1, Group\u202f2 definition).",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "By when must the MAIC software be upgraded on Group 1 Falcon 7X aeroplanes?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The MAIC software must be upgraded **within 12\u202fmonths after\u202f06\u202fAugust\u202f2026** (i.e., by 06\u202fAugust\u202f2027) for Group\u202f1 Falcon\u202f7X aeroplanes. \u3010EASA AD\u202f2026\u20110145R1, Modification paragraph\u202f(3), page\u202f3\u3011",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "Within how many flight cycles did the AFM CP0188 have to be incorporated for Group 1 Falcon 7X?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The AFM CP0188 must be incorporated within **10 flight cycles** for Group\u202f1 aeroplanes.\u3010AFM Amendment, paragraph\u202f(1) \u2013 \u201cWithin 10 flight cycles after\u202f08\u202fAugust\u202f2022 \u2026 incorporate the AFM\u202fCP0188 into the AFM.\u201d\u3011",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What must be done before the MAIC upgrade on Falcon 7X aeroplanes without mod M1638?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "Before the MAIC software upgrade, Falcon\u202f7X Group\u202f1 aeroplanes that do not have the embodied Dassault\u202fmod\u202fM1638 must first be modified in accordance with the instructions of Dassault Service Bulletin\u202f7X\u2011436\u202fRev.\u202f1.\u202f\u3010source: AD text, paragraph\u202f(4) \u2013 \u201cPrior to the modification \u2026 modify that aeroplane in accordance with the instructions of Dassault SB\u202f7X\u2011436 Rev.\u202f1.\u201d\u3011",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "Which AD did EASA AD 2026-0145 supersede?",
+      "in_scope": true,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What does MAIC stand for in the Falcon 7X AD?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "MAIC stands for **Maintenance and Avionics Interface Computers**\u3010EASA AD\u202f2026\u20110145R1, page\u202f4\u3011.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "Which modification does EASA AD 2026-0135 relate to?",
+      "in_scope": true,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "Why could the Airbus SB A330-53-3299 be unsafe on converted A330 freighters?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The Airbus Service Bulletin\u202fA330\u201153\u20113299 does not restore the design integrity of the forward\u2011facing galley installations on A330\u2011Passenger\u2011to\u2011Freighter conversions; therefore, relying on that SB alone could leave the modified galley\u2011structures unsafe. Airbus and the galley manufacturer had to develop a separate modification SB (EFW\u2011SB\u201153\u20110215) to correct the design\u2011integrity issue identified for the converted freighters\u3010Regulation (EU)\u202f2018/1139, Article\u202f71 exemption, ATA\u202f53 \u2013 Fuselage \u2013 Rear Fuselage \u2013 Inspections\u3011.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What is the potential consequence of the unsafe condition in AD 2026-0135?",
+      "in_scope": true,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "Which aeroplanes are Group 4 in AD 2026-0135?",
+      "in_scope": true,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "When must the one-time inspection be done for Group 1 and 3 aeroplanes in AD 2026-0135?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The one\u2011time inspection must be performed **within\u202f2\u202f600 flight cycles (FC) after the Airbus service\u2011bulletin is embodied** on the airplane.\u3010EASA AD\u202f2026\u20110135, page\u202f3\u3011",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What are the repetitive inspection intervals for Group 1 in AD 2026-0135?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The AD requires that, after an initial inspection performed within\u202f2\u202f600 flight cycles (FC) from the Airbus Service Bulletin embodiment, the repetitive inspections be done at intervals of **no more than 1\u202f200\u202fFC or\u202f8\u202f000\u202fflight\u2011hours (FH), whichever occurs first (FH\u2011optimized), or 1\u202f500\u202fFC or\u202f5\u202f000\u202fFH, whichever occurs first (FC\u2011optimized)**\u3010source: AD 2026\u20110135, Repetitive Inspection paragraph (3)\u3011.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What is the terminating action for repetitive inspections in AD 2026-0135?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The terminating action for the repetitive inspections is to perform the modification\u202f\u2014\u202fi.e., modify the aeroplane (or the affected part(s)) in accordance with the instructions of the applicable modification service bulletin (SB). Once the modification SB is accomplished, the repetitive inspection requirement is terminated.\u3010Context, paragraph (5) for Group\u202f1 aeroplanes; paragraphs (6)\u2013(7) describing modification of affected parts as terminating action\u3011",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What is the effective date of EASA AD 2026-0135?",
+      "in_scope": true,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "When did NASA's Prognostics Center of Excellence establish its data repository?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "NASA\u2019s Prognostics Center of Excellence established its data repository in\u202f2007\u3010source: Abstract, lines stating \u201cthe Prognostics Center of Excellence (PCoE) at NASA\u2019s Ames Research Center established a prognostics data repository back in 2007 (Saxena &\u202fGoebel,\u202f2008)\u201d.\u3011",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What thrust class engine does C-MAPSS simulate and in what environment?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "C\u2011MAPSS simulates a turbofan engine of the **90,000\u202flb thrust class** and the tool is **coded in the MATLAB\u2011Simulink environment**\u3010Frederick et\u202fal., 2007, p.\u202f?\u3011.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "How many fault modes, operating conditions and train units does C-MAPSS dataset 1 have?",
+      "in_scope": true,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "How many unique publications were reviewed in the C-MAPSS survey?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The survey reviewed over\u202f70\u202funique publications.\u3010source: C\u2011MAPSS literature review, page 3\u20114\u3011",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "Which C-MAPSS dataset is used most and why?",
+      "in_scope": true,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "Which uncertainty theory was most popular in C-MAPSS publications?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "Probability theory was the most popular uncertainty theory in C\u2011MAPSS publications.\u3010ANNUAL CONFERENCE OF THE PROGNOSTICS AND HEALTH MANAGEMENT SOCIETY 2014, p.\u202f4\u3011",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What performance measure was most widely used in C-MAPSS prognostics publications?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The most widely used performance measure was the PHM08 Score (an accuracy metric), appearing in 10 of the 40 C\u2011MAPSS prognostics publications\u3010source: Table\u202f5, \u201cPerformance measures used in prognostics\u2011oriented publications applied on C\u2011MAPSS,\u201d showing PHM08 Score used in 10/40 papers\u3011.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "Which sensor subset was most commonly selected for C-MAPSS?",
+      "in_scope": true,
+      "refused": false,
+      "answer": "The most commonly selected sensor subset for C\u2011MAPSS was sensors **7,\u202f8,\u202f9,\u202f12,\u202f16,\u202f17,\u202f20**\u3010C\u2011MAPSS Dataset Literature Review, Section\u202f5, p.\u202f6\u3011.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What is the weather forecast for Hamburg tomorrow?",
+      "in_scope": false,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What is the inspection interval for the Boeing 787 main battery?",
+      "in_scope": false,
+      "refused": false,
+      "answer": "The Boeing\u202f787 main\u2011battery must be inspected **within 36\u202fmonths after its first installation (or within 12\u202fmonths after 18\u202fAugust\u202f2021, whichever is later), and thereafter at intervals not to exceed 6\u202fmonths**\u3010source: AD inspection instructions, paragraph\u202f(1)\u3011.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What torque value is required for LEAP-1A fan blade retention bolts?",
+      "in_scope": false,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What does the A350 main landing gear AD require?",
+      "in_scope": false,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What is the FAA AD compliance time for Cessna 172 seat rails?",
+      "in_scope": false,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    {
+      "question": "What is the average salary of a Lufthansa Technik engineer?",
+      "in_scope": false,
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
+      "faithfulness": null,
+      "relevancy": null
+    }
+  ]
+}
