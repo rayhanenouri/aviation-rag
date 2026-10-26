@@ -14,7 +14,7 @@ Retrieval-augmented generation for aviation maintenance documentation (EASA AD, 
 | Response time | <500ms |
 | Test cases | 46 |
 
-Current limitation: 35% false refusal rate. Tracked in [future_improvements.md](future_improvements.md).
+Current limitation: 35% false refusal rate.
 
 ## Architecture
 
