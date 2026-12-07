@@ -1,4 +1,4 @@
-.PHONY: setup install ingest run eval format lint clean help eval-freeze eval-perturb eval-judge eval-analyze
+.PHONY: setup install ingest run eval format lint clean help eval-freeze eval-perturb eval-judge eval-analyze demo demo-docker demo-record demo-site
 
 help:
 	@echo "Aviation RAG - Makefile Commands"
@@ -61,3 +61,15 @@ eval-judge:
 
 eval-analyze:
 	.venv-eval/bin/python -m experiments.hallucination.analyze
+
+demo:
+	streamlit run demo/app.py
+
+demo-docker:
+	docker build -t aviation-rag-demo . && docker run --rm -p 7860:7860 -e GROQ_API_KEY aviation-rag-demo
+
+demo-record:
+	python -m demo.record_tour
+
+demo-site:
+	python -m demo.build_site --out _site
