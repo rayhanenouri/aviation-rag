@@ -37,6 +37,7 @@ dependencies = [
     "ragas==0.2.10",
     "datasets==3.2.0",
     "google-genai==2.24.0",
+    "rank-bm25==0.2.2",
 ]
 
 [project.optional-dependencies]

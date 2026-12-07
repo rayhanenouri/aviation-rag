@@ -1,6 +1,8 @@
+import math
 from typing import Dict, List, Any
 from langchain_groq import ChatGroq
 from src.vector_store import AviationVectorStore
+from src.hybrid_retriever import HybridRetriever
 from dotenv import load_dotenv
 import os
 
@@ -12,6 +14,8 @@ class AviationRAG:
 
     def __init__(self, vector_store: AviationVectorStore):
         self.vector_store = vector_store
+        # hybrid + rerank raised hit@5 from 0.70 to 0.95 in eval_retrieval.py, so the app uses it too
+        self.retriever = HybridRetriever(vector_store)
 
         # validate groq api key exists before attempting connection
         groq_api_key = os.getenv("GROQ_API_KEY")
@@ -34,11 +38,11 @@ class AviationRAG:
         import re
         from langchain_core.messages import SystemMessage, HumanMessage
 
-        # retrieve relevant chunks with similarity scores
-        docs_with_scores = self.vector_store.similarity_search_with_score(
-            query=question,
+        # retrieve relevant chunks with cross-encoder relevance scores
+        docs_with_scores = self.retriever.retrieve(
+            question,
             k=5,
-            filter={"document_type": document_type_filter} if document_type_filter else None
+            metadata_filter={"document_type": document_type_filter} if document_type_filter else None
         )
 
         # build context from retrieved chunks
@@ -71,9 +75,8 @@ IMPORTANT: Provide ONLY the final answer. Do NOT show your thinking process or r
         # format source documents with scores for traceability and visualization
         sources = []
         for doc, score in docs_with_scores:
-            # chromadb uses cosine distance (0-2 range)
-            # convert to similarity percentage: 0 distance = 100%, 2 distance = 0%
-            similarity_pct = max(0, min(100, (1 - score / 2) * 100))
+            # cross-encoder outputs a logit, sigmoid turns it into a 0-100 relevance for the dashboard
+            similarity_pct = 100 / (1 + math.exp(-score))
 
             sources.append({
                 "file": doc.metadata["source_file"],

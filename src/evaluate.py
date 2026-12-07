@@ -93,7 +93,7 @@ def run_evaluation(use_judge: bool = True):
         # a refusal has no claims to check, scoring it would inflate faithfulness
         if use_judge and item["in_scope"] and not refused:
             # judge must see the full chunks the llm saw, the pipeline only returns 300-char previews
-            chunks = vs.similarity_search_with_score(question, k=TOP_K)
+            chunks = rag.retriever.retrieve(question, k=TOP_K)
             test_case = LLMTestCase(
                 input=question,
                 actual_output=answer,
