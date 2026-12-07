@@ -2,19 +2,21 @@ import json
 import os
 import sys
 import time
-from src.vector_store import AviationVectorStore
-from src.rag_pipeline import AviationRAG
+
+from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric
 from deepeval.models import DeepEvalBaseLLM
 from deepeval.test_case import LLMTestCase
-from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric
 from google import genai
 from pydantic import BaseModel
 
+from src.rag_pipeline import AviationRAG
+from src.vector_store import AviationVectorStore
+
 REFUSAL_PHRASE = "don't have that information"
-FAITHFULNESS_PASS = 0.7   # stricter, an unsupported claim in maintenance data is a safety issue
+FAITHFULNESS_PASS = 0.7  # stricter, an unsupported claim in maintenance data is a safety issue
 RELEVANCY_PASS = 0.5
-PAUSE_SECONDS = 2         # stay under the gemini free-tier rate limit
-TOP_K = 5                 # same number of chunks the pipeline sends to the llm
+PAUSE_SECONDS = 2  # stay under the gemini free-tier rate limit
+TOP_K = 5  # same number of chunks the pipeline sends to the llm
 
 
 class GeminiJudge(DeepEvalBaseLLM):
@@ -87,8 +89,14 @@ def run_evaluation(use_judge: bool = True):
 
         answer = rag.query(question)["answer"]
         refused = is_refusal(answer)
-        row = {"question": question, "in_scope": item["in_scope"], "refused": refused,
-               "answer": answer, "faithfulness": None, "relevancy": None}
+        row = {
+            "question": question,
+            "in_scope": item["in_scope"],
+            "refused": refused,
+            "answer": answer,
+            "faithfulness": None,
+            "relevancy": None,
+        }
 
         # a refusal has no claims to check, scoring it would inflate faithfulness
         if use_judge and item["in_scope"] and not refused:
@@ -119,10 +127,16 @@ def run_evaluation(use_judge: bool = True):
     false_refusals = sum(r["refused"] for r in in_scope)
 
     print("\nEvaluation report")
-    print(f"Questions             : {len(rows)} ({len(in_scope)} in-scope, {len(out_of_scope)} out-of-scope)")
+    print(
+        f"Questions             : {len(rows)} ({len(in_scope)} in-scope, {len(out_of_scope)} out-of-scope)"
+    )
     print(f"Generator / judge     : groq gpt-oss-120b / gemini-3.5-flash")
-    print(f"Faithfulness          : mean {faith['mean']}, {faith['passed']}/{faith['scored']} at >= {FAITHFULNESS_PASS}")
-    print(f"Answer relevancy      : mean {relev['mean']}, {relev['passed']}/{relev['scored']} at >= {RELEVANCY_PASS}")
+    print(
+        f"Faithfulness          : mean {faith['mean']}, {faith['passed']}/{faith['scored']} at >= {FAITHFULNESS_PASS}"
+    )
+    print(
+        f"Answer relevancy      : mean {relev['mean']}, {relev['passed']}/{relev['scored']} at >= {RELEVANCY_PASS}"
+    )
     print(f"Out-of-scope refused  : {correct_refusals}/{len(out_of_scope)}")
     print(f"In-scope wrongly refused: {false_refusals}/{len(in_scope)}")
 

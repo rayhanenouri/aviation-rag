@@ -1,10 +1,12 @@
 import math
-from typing import Dict, List, Any
-from langchain_groq import ChatGroq
-from src.vector_store import AviationVectorStore
-from src.hybrid_retriever import HybridRetriever
-from dotenv import load_dotenv
 import os
+from typing import Any, Dict, List
+
+from dotenv import load_dotenv
+from langchain_groq import ChatGroq
+
+from src.hybrid_retriever import HybridRetriever
+from src.vector_store import AviationVectorStore
 
 load_dotenv()
 
@@ -27,22 +29,22 @@ class AviationRAG:
 
         # groq api with gpt-oss-120b for reliable inference
         self.llm = ChatGroq(
-            model="openai/gpt-oss-120b",
-            temperature=0.1,
-            max_tokens=512,
-            api_key=groq_api_key
+            model="openai/gpt-oss-120b", temperature=0.1, max_tokens=512, api_key=groq_api_key
         )
 
     def query(self, question: str, document_type_filter: str = None) -> Dict[str, Any]:
         """Execute RAG query and return answer with source citations and similarity scores."""
         import re
-        from langchain_core.messages import SystemMessage, HumanMessage
+
+        from langchain_core.messages import HumanMessage, SystemMessage
 
         # retrieve relevant chunks with cross-encoder relevance scores
         docs_with_scores = self.retriever.retrieve(
             question,
             k=5,
-            metadata_filter={"document_type": document_type_filter} if document_type_filter else None
+            metadata_filter=(
+                {"document_type": document_type_filter} if document_type_filter else None
+            ),
         )
 
         # build context from retrieved chunks
@@ -59,14 +61,16 @@ If the answer is not in the context say: I don't have that information in the pr
 Always cite the source document and page number.
 
 IMPORTANT: Provide ONLY the final answer. Do NOT show your thinking process or reasoning steps."""),
-            HumanMessage(content=f"Context:\n{context}\n\nQuestion: {question}\n\nProvide a direct answer based on the context above:")
+            HumanMessage(
+                content=f"Context:\n{context}\n\nQuestion: {question}\n\nProvide a direct answer based on the context above:"
+            ),
         ]
 
         response = self.llm.invoke(messages)
-        answer = response.content if hasattr(response, 'content') else str(response)
+        answer = response.content if hasattr(response, "content") else str(response)
 
         # strip think tags if present - remove everything from <think> to </think> or end
-        answer = re.sub(r'<think>.*', '', answer, flags=re.DOTALL).strip()
+        answer = re.sub(r"<think>.*", "", answer, flags=re.DOTALL).strip()
 
         # if answer is now empty or very short, return a default message
         if len(answer) < 10:
@@ -78,19 +82,18 @@ IMPORTANT: Provide ONLY the final answer. Do NOT show your thinking process or r
             # cross-encoder outputs a logit, sigmoid turns it into a 0-100 relevance for the dashboard
             similarity_pct = 100 / (1 + math.exp(-score))
 
-            sources.append({
-                "file": doc.metadata["source_file"],
-                "page": doc.metadata["page_number"],
-                "document_type": doc.metadata["document_type"],
-                "content": doc.page_content[:300],
-                "similarity_score": similarity_pct
-            })
+            sources.append(
+                {
+                    "file": doc.metadata["source_file"],
+                    "page": doc.metadata["page_number"],
+                    "document_type": doc.metadata["document_type"],
+                    "content": doc.page_content[:300],
+                    "similarity_score": similarity_pct,
+                }
+            )
 
-        return {
-            "answer": answer,
-            "sources": sources,
-            "question": question
-        }
+        return {"answer": answer, "sources": sources, "question": question}
+
 
 if __name__ == "__main__":
     # test pipeline with loaded vector store
@@ -103,7 +106,7 @@ if __name__ == "__main__":
     # test queries
     test_questions = [
         "What are the compliance requirements for A320 airworthiness directives?",
-        "Explain the NASA C-MAPS turbofan engine degradation dataset"
+        "Explain the NASA C-MAPS turbofan engine degradation dataset",
     ]
 
     for question in test_questions:
@@ -116,6 +119,6 @@ if __name__ == "__main__":
         print(f"\nAnswer:\n{result['answer']}")
 
         print(f"\nSources:")
-        for i, source in enumerate(result['sources'], 1):
+        for i, source in enumerate(result["sources"], 1):
             print(f"  [{i}] {source['file']}, page {source['page']}")
             print(f"      {source['content'][:150]}...")
