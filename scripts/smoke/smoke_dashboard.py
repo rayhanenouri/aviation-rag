@@ -1,5 +1,5 @@
-from src.vector_store import AviationVectorStore
 from src.rag_pipeline import AviationRAG
+from src.vector_store import AviationVectorStore
 
 print("Loading vector store...")
 vs = AviationVectorStore()
@@ -12,8 +12,8 @@ print("\nGathering system status...")
 chunk_count = vs.vector_store._collection.count()
 all_data = vs.vector_store.get()
 unique_files = set()
-for metadata in all_data['metadatas']:
-    unique_files.add(metadata['source_file'])
+for metadata in all_data["metadatas"]:
+    unique_files.add(metadata["source_file"])
 
 print(f"ChromaDB: Connected")
 print(f"Documents: {len(unique_files)}")
