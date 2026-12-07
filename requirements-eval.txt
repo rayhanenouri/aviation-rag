@@ -1,0 +1,9 @@
+# Evaluation environment (.venv-eval), kept separate from the app: see experiments/hallucination/README.md
+ragas==0.4.4
+deepeval==4.2.0
+groq
+openai>=1.0
+google-genai
+numpy
+python-dotenv
+pytest

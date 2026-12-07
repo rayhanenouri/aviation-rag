@@ -1,4 +1,4 @@
-.PHONY: setup install ingest run eval format lint clean help
+.PHONY: setup install ingest run eval format lint clean help eval-freeze eval-perturb eval-judge eval-analyze
 
 help:
 	@echo "Aviation RAG - Makefile Commands"
@@ -46,3 +46,18 @@ clean:
 	find . -type f -name "*.pyo" -delete
 	find . -type d -name ".pytest_cache" -exec rm -rf {} + 2>/dev/null || true
 	find . -type d -name ".deepeval" -exec rm -rf {} + 2>/dev/null || true
+
+# hallucination experiments (see experiments/hallucination/README.md)
+eval-freeze:
+	.venv/bin/python -m experiments.hallucination.freeze_outputs
+
+eval-perturb:
+	.venv/bin/python -m experiments.hallucination.perturb --n 20 --seed 13
+
+eval-judge:
+	.venv-eval/bin/python -m experiments.hallucination.score --dataset perturbed
+	.venv-eval/bin/python -m experiments.hallucination.score --dataset hybrid_rerank
+	.venv-eval/bin/python -m experiments.hallucination.score --dataset dense
+
+eval-analyze:
+	.venv-eval/bin/python -m experiments.hallucination.analyze
