@@ -31,6 +31,14 @@ def test_number_must_be_supported_by_context():
     assert edit == {"kind": "number", "original": "600", "perturbed": "780"}
 
 
+def test_substitute_value_already_in_context_is_rejected():
+    # 12 -> 16, but 16 is also in the context: the altered claim could still be supported
+    context = "Repeat every 12 months. Applies to 16 aircraft. Interval 600 FH."
+    perturbed, edit = perturb_answer("Repeat every 12 months, interval 600 FH.", context)
+    assert edit["original"] == "600"  # skipped 12 and moved on to the next supported fact
+    assert perturb_answer("Repeat every 12 months.", context) is None
+
+
 def test_no_supported_fact_means_no_pair():
     assert perturb_answer("Inspect the fan blades.", CONTEXT) is None
 
