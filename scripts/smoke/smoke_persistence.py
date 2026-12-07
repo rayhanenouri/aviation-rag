@@ -1,7 +1,6 @@
 from src.document_loader import AviationDocumentLoader
 from src.vector_store import AviationVectorStore
 
-
 print("CHROMADB PERSISTENCE TEST")
 print()
 

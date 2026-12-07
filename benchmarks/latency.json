@@ -1,0 +1,12 @@
+{
+  "questions": 15,
+  "retrieval_ms": {
+    "median": 300,
+    "p90": 435
+  },
+  "end_to_end_s": {
+    "median": 1.43,
+    "p90": 3.93
+  },
+  "setup": "CPU only (x86_64), hybrid + Cross-Encoder rerank, Groq gpt-oss-120b"
+}
