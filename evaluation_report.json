@@ -1,17 +1,11 @@
 {
   "questions": 46,
   "llm_generation": "groq/gpt-oss-120b",
-  "llm_judge": "gemini-3.5-flash",
-  "faithfulness": {
-    "mean": null,
-    "passed": 0,
-    "scored": 0
-  },
-  "answer_relevancy": {
-    "mean": null,
-    "passed": 0,
-    "scored": 0
-  },
+  "llm_judge": null,
+  "faithfulness": "not run (--no-judge)",
+  "answer_relevancy": "not run (--no-judge)",
+  "git_sha": "1e08da3",
+  "run_at": "2026-12-07 10:50 UTC",
   "out_of_scope_refused": "5/6",
   "in_scope_wrongly_refused": "6/40",
   "per_question": [
@@ -19,7 +13,7 @@
       "question": "When was EASA AD 2024-0038 issued and when did it become effective?",
       "in_scope": true,
       "refused": false,
-      "answer": "EASA AD\u202f2024\u20110038 was issued on\u202f5\u202fFebruary\u202f2024. The provided excerpt does not contain an effective\u2011date statement.\u202f\u3010EASA AD\u202f2024\u20110038, page\u202f1\u3011",
+      "answer": "EASA AD\u202f2024\u20110038 was issued on\u202f5\u202fFebruary\u202f2024. The provided document does not state an effective date for this AD. \u3010EASA AD No.:\u202f2024\u20110038, page\u202f1\u3011",
       "faithfulness": null,
       "relevancy": null
     },
@@ -35,7 +29,7 @@
       "question": "What is the affected part in EASA AD 2024-0038?",
       "in_scope": true,
       "refused": false,
-      "answer": "The affected part is the galley component identified by part numbers **P/N\u202f6018A7\u2011000101** or **P/N\u202f6018C1\u2011000101**\u3010EASA AD\u202f2024\u20110038, p.\u202f3\u20114\u3011.",
+      "answer": "The affected parts are the components identified by part numbers **P/N\u202f6018A7\u2011000101** and **P/N\u202f6018C1\u2011000101**\u3010Page\u202f3 of\u202f10\u3011.",
       "faithfulness": null,
       "relevancy": null
     },
@@ -51,7 +45,7 @@
       "question": "What could happen if the galley condition in AD 2024-0038 is not corrected?",
       "in_scope": true,
       "refused": false,
-      "answer": "If the condition is not detected and corrected, the galley may lose its ability to retain the trolley under emergency\u2011landing loads, which could cause the trolley to detach and potentially result in injury or damage.\u202f\u3010EASA AD\u202f2024\u20110038, p.\u202f6\u3011",
+      "answer": "If the condition is not detected and corrected, the galley may lose its ability to hold the trolley under emergency\u2011landing loads, which could cause the trolley to detach, potentially leading to further damage or injury.\u3010Context, page\u202f6\u3011",
       "faithfulness": null,
       "relevancy": null
     },
@@ -59,7 +53,7 @@
       "question": "For Group 1 aeroplanes under AD 2024-0038, when must the first GVI be done and how often after that?",
       "in_scope": true,
       "refused": false,
-      "answer": "The first General Visual Inspection (GVI) on a Group\u202f1 aeroplane must be performed **within 36\u202fmonths of the part\u2019s first installation on that aeroplane, or within 12\u202fmonths after 18\u202fAugust\u202f2021 (the effective date of EASA AD\u202f2021\u20110183), whichever occurs later**. After that initial inspection, the GVI must be repeated **at intervals not exceeding 6\u202fmonths**.\u3010Inspection(s) paragraph\u3011",
+      "answer": "The first General Visual Inspection (GVI) on a Group\u202f1 aeroplane must be performed **within 36\u202fmonths of the part\u2019s first installation on that aeroplane, or within 12\u202fmonths after 18\u202fAugust\u202f2021 (the effective date of EASA AD\u202f2021\u20110183), whichever occurs later**. After that initial inspection, the GVI must be repeated **at intervals not exceeding 6\u202fmonths**\u3010Inspection(s) paragraph (1), AD\u202f2024\u20110038\u3011.",
       "faithfulness": null,
       "relevancy": null
     },
@@ -75,7 +69,7 @@
       "question": "What is the terminating action for the repetitive inspections in AD 2024-0038?",
       "in_scope": true,
       "refused": false,
-      "answer": "The terminating action is to **modify the affected part (or all affected parts) on the aeroplane in accordance with the instructions of the applicable modification Service Bulletin (SB)**, which ends the requirement for the initial and repetitive inspections required by the AD.\u3010Source: inspection SB, paragraphs (6)\u2013(7) and (5)\u3011",
+      "answer": "The terminating action is to **modify the affected part (or all affected parts) on the aeroplane in accordance with the instructions of the applicable modification Service Bulletin (SB)**, which ends the requirement for the initial and repetitive inspections required by the AD.\u3010source: inspection SB, paragraphs (6)\u2013(7) and (5)\u3011",
       "faithfulness": null,
       "relevancy": null
     },
@@ -83,15 +77,15 @@
       "question": "Which engines are covered by EASA AD 2026-0161?",
       "in_scope": true,
       "refused": false,
-      "answer": "The AD applies to **CFM56\u20117B engines**\u3010EASA AD No.:\u202f2026\u20110161, page\u202f1 of\u202f5\u3011.",
+      "answer": "The AD applies to CFM\u202f56\u20117B engines.\u3010EASA AD No.:\u202f2026\u20110161, page\u202f1 of\u202f5\u3011",
       "faithfulness": null,
       "relevancy": null
     },
     {
       "question": "On which aircraft are the engines in AD 2026-0161 installed?",
       "in_scope": true,
-      "refused": false,
-      "answer": "The CFM56\u20117B engines referenced in EASA AD\u202f2026\u20110161 are installed on Dassault Falcon\u202f7X aeroplanes.\u3010source: context \u2013 \u201cretaining, for Falcon\u202f7X aeroplanes\u2026 requiring to upgrade the MAIC software\u201d and \u201cDesign Approval Holder\u2026 CFM56\u20117B engines\u201d\u3011",
+      "refused": true,
+      "answer": "I don't have that information in the provided documents.",
       "faithfulness": null,
       "relevancy": null
     },
@@ -107,7 +101,7 @@
       "question": "What inspection method is now required for locations C1 and C2 of the LPT rear frame?",
       "in_scope": true,
       "refused": false,
-      "answer": "The required inspection method for locations\u202fC1\u202fand\u202fC2\u202fof the LPT rear frame is **Fluorescent Penetrant Inspection (FPI)**\u3010source: provided context, paragraph stating \u201cThe means of inspection is now restricted to Fluorescent Penetrant Inspection (FPI) for locations \u2018C1\u2019 and \u2018C2\u2019 of the LPT rear frame.\u201d\u3011",
+      "answer": "Fluorescent Penetrant Inspection (FPI) is now required for locations\u202fC1\u202fand\u202fC2\u202fof the LPT rear frame\u3010provided context\u3011.",
       "faithfulness": null,
       "relevancy": null
     },
@@ -123,7 +117,7 @@
       "question": "By when must the AMP be revised under AD 2026-0161?",
       "in_scope": true,
       "refused": false,
-      "answer": "The approved AMP must be revised **within 12\u202fmonths after the effective date of AD\u202f2026\u20110161**.\u3010AMP Revision: (4) Within 12 months after the effective date of this AD, revise the approved AMP\u2026\u3011",
+      "answer": "The approved AMP must be revised **within 12\u202fmonths after the effective date of AD\u202f2026\u20110161**.\u3010AMP Revision (4) \u2013 \u201cWithin 12 months after the effective date of this AD, revise the approved AMP \u2026\u201d\u3011",
       "faithfulness": null,
       "relevancy": null
     },
@@ -131,7 +125,7 @@
       "question": "Under AD 2026-0161, what is the maximum interval for the FPI after a previous ECI of C1 and C2?",
       "in_scope": true,
       "refused": false,
-      "answer": "The FPI must be performed no later than the interval specified for the prior ECI inspection, and in any case must not exceed **4\u202f700 flight cycles** after that inspection.\u3010source: EASA AD\u202f2026\u20110161, page\u202f3\u3011",
+      "answer": "The FPI must be performed at intervals no greater than the ECI interval specified in the prior ALS, and in any case must not exceed **4\u202f700 flight cycles** after the preceding inspection.\u3010EASA AD\u202f2026\u20110161, page\u202f3\u3011",
       "faithfulness": null,
       "relevancy": null
     },
@@ -139,7 +133,7 @@
       "question": "What is the effective date of EASA AD 2026-0161?",
       "in_scope": true,
       "refused": false,
-      "answer": "The effective date of EASA AD\u202f2026\u20110161 is **07\u202fAugust\u202f2026**\u3010EASA AD No.:\u202f2026\u20110161, page\u202f1\u3011.",
+      "answer": "The effective date of EASA AD\u202f2026\u20110161 is **7\u202fAugust\u202f2026**\u3010EASA AD No.:\u202f2026\u20110161, page\u202f1\u3011.",
       "faithfulness": null,
       "relevancy": null
     },
@@ -147,7 +141,7 @@
       "question": "Which aircraft and serial numbers does EASA AD 2026-0145R1 apply to?",
       "in_scope": true,
       "refused": false,
-      "answer": "EASA AD\u202f2026\u20110145R1 applies to **Dassault Falcon\u202f7X aeroplanes**.\u202fThe AD defines \u201cGroup\u202f1\u201d aeroplanes as **all serial numbers, except those that belong to Group\u202f2** (which are excluded).\u202fThus the directive covers every Falcon\u202f7X aircraft except the specific serial\u2011numbered aircraft classified in Group\u202f2.\u202f(Source: EASA AD\u202f2026\u20110145R1, \u201cGroups:\u202fGroup\u202f1 aeroplanes are all s/n, except Group\u202f2 aeroplanes.\u201d)",
+      "answer": "EASA AD\u202f2026\u20110145R1 applies to **Dassault Falcon\u202f7X aeroplanes**.\u202fIt covers **Group\u202f1 aircraft \u2013 i.e., all serial numbers of the Falcon\u202f7X, except those that belong to Group\u202f2**.\u3010Page\u202f3 of\u202f4\u3011\u3010Page\u202f4 of\u202f4\u3011",
       "faithfulness": null,
       "relevancy": null
     },
@@ -171,7 +165,7 @@
       "question": "By when must the MAIC software be upgraded on Group 1 Falcon 7X aeroplanes?",
       "in_scope": true,
       "refused": false,
-      "answer": "The MAIC software must be upgraded **within 12\u202fmonths after\u202f6\u202fAugust\u202f2026** (i.e., by 6\u202fAugust\u202f2027) for Group\u202f1 Falcon\u202f7X aeroplanes\u3010EASA AD\u202f2026\u20110145R1, Modification\u202f(3)\u3011.",
+      "answer": "The MAIC software must be upgraded **within 12\u202fmonths after\u202f6\u202fAugust\u202f2026** (i.e., by 6\u202fAugust\u202f2027) for Group\u202f1 Falcon\u202f7X aeroplanes\u3010EASA AD\u202f2026\u20110145R1, Modification paragraph\u202f(3)\u3011.",
       "faithfulness": null,
       "relevancy": null
     },
@@ -179,7 +173,7 @@
       "question": "Within how many flight cycles did the AFM CP0188 have to be incorporated for Group 1 Falcon 7X?",
       "in_scope": true,
       "refused": false,
-      "answer": "The AFM CP0188 must be incorporated **within\u202f10\u202fflight cycles** after 08\u202fAugust\u202f2022 for Group\u202f1 Falcon\u202f7X aeroplanes\u3010AFM Amendment (1) for Group\u202f1 aeroplanes: Within 10 flight cycles after 08 August 2022\u2026\u3011.",
+      "answer": "The AFM CP0188 must be incorporated **within\u202f10\u202fflight cycles** for Group\u202f1 Falcon\u202f7X aeroplanes.\u3010AFM Amendment: (1) For Group\u202f1 aeroplanes: Within 10 flight cycles after 08\u202fAugust\u202f2022 \u2026 incorporate the AFM CP0188 into the AFM.\u3011",
       "faithfulness": null,
       "relevancy": null
     },
@@ -195,7 +189,7 @@
       "question": "Which AD did EASA AD 2026-0145 supersede?",
       "in_scope": true,
       "refused": false,
-      "answer": "EASA AD\u202f2026\u20110145 superseded EASA Emergency AD\u202f2022\u20110161\u2011E (dated\u202f04\u202fAugust\u202f2022)\u3010source: page\u202f3\u20114 of the provided document\u3011.",
+      "answer": "EASA AD\u202f2026\u20110145 superseded EASA Emergency AD\u202f2022\u20110161\u2011E.\u3010source: context, page where it states \u201cEASA issued AD\u202f2026\u20110145 \u2026 retaining \u2026 the requirements of EASA AD\u202f2022\u20110161\u2011E, which was superseded.\u201d\u3011",
       "faithfulness": null,
       "relevancy": null
     },
@@ -211,7 +205,7 @@
       "question": "Which modification does EASA AD 2026-0135 relate to?",
       "in_scope": true,
       "refused": false,
-      "answer": "EASA AD\u202f2026\u20110135 relates to the Dassault Service Bulletin\u202f7X\u2011650 (original issue) modification.\u3010source: context \u2013 \u201ccomments have been received about the need for additional work for aeroplanes on which Dassault SB\u202f7X\u2011650 original issue has been embodied. This AD is revised\u201d\u3011",
+      "answer": "EASA AD\u202f2026\u20110135 relates to the Dassault SB\u202f7X\u2011650 modification.\u3010EASA AD\u202f2026\u20110135, page\u202f1\u20114\u3011",
       "faithfulness": null,
       "relevancy": null
     },
@@ -219,7 +213,7 @@
       "question": "Why could the Airbus SB A330-53-3299 be unsafe on converted A330 freighters?",
       "in_scope": true,
       "refused": false,
-      "answer": "The Airbus SB\u202fA330\u201153\u20113299 could be unsafe on A330\u2011Freighter conversions because the STC\u2019s design uses larger fasteners than those called for in the SB; applying the SB without adapting it to the STC\u2019s fastener configuration (and after the related repetitive special\u2011detailed\u2011inspection tasks were cancelled) can allow cracks to develop undetected.\u3010Context, page\u202f1\u3011",
+      "answer": "The Airbus SB\u202fA330\u201153\u20113299 could be unsafe on A330\u2011Freighter conversions because the STC\u2019s design uses larger fasteners than those called for in the original SB; applying the SB without adapting it to the STC\u2011modified structure (and cancelling the original repetitive detailed\u2011inspection tasks) can allow cracks to develop undetected, creating a risk of trolley detachment and blockage of an escape path\u3010source: provided context, ATA\u202f53 \u2013 Fuselage \u2013 Rear Fuselage \u2013 Inspections\u3011",
       "faithfulness": null,
       "relevancy": null
     },
@@ -243,7 +237,7 @@
       "question": "When must the one-time inspection be done for Group 1 and 3 aeroplanes in AD 2026-0135?",
       "in_scope": true,
       "refused": false,
-      "answer": "The one\u2011time inspection must be performed **within\u202f2\u202f600 flight cycles (FC) after the Airbus service\u2011bulletin embodiment** for Group\u202f1 and Group\u202f3 aeroplanes.\u3010EASA AD\u202f2026\u20110135, p.\u202f3\u3011",
+      "answer": "The one\u2011time inspection must be performed **within\u202f2\u202f600 flight cycles after the Airbus service\u2011bulletin embodiment** for Group\u202f1 and Group\u202f3 aeroplanes.\u3010EASA AD\u202f2026\u20110135, page\u202f3\u3011",
       "faithfulness": null,
       "relevancy": null
     },
@@ -251,15 +245,15 @@
       "question": "What are the repetitive inspection intervals for Group 1 in AD 2026-0135?",
       "in_scope": true,
       "refused": false,
-      "answer": "For Group\u202f1 aeroplanes, after the initial \u201cone\u2011time\u201d inspection performed within\u202f2\u202f600\u202fflight cycles (FC) from the Airbus SB embodiment, the repetitive structural inspection must be repeated at intervals not exceeding **1\u202f200\u202fFC or\u202f8\u202f000\u202fflight\u2011hours (FH), whichever occurs first** when the aircraft is FH\u2011optimized, **or** not exceeding **1\u202f500\u202fFC or\u202f5\u202f000\u202fFH, whichever occurs first** when the aircraft is FC\u2011optimized\u3010EASA AD\u202f2026\u20110135, p.\u202f3\u3011.",
+      "answer": "For Group\u202f1 aeroplanes, after the initial \u201cone\u2011time\u201d inspection performed within\u202f2\u202f600 flight cycles (FC) from the Airbus Service Bulletin embodiment, the repetitive structural inspection must be carried out at intervals not exceeding **1\u202f200\u202fFC or\u202f8\u202f000\u202fflight\u2011hours (FH), whichever occurs first** when the aircraft is flight\u2011hour\u2011optimized, **or** not exceeding **1\u202f500\u202fFC or\u202f5\u202f000\u202fFH, whichever occurs first** when the aircraft is flight\u2011cycle\u2011optimized\u3010EASA AD\u202f2026\u20110135, p.\u202f3\u3011.",
       "faithfulness": null,
       "relevancy": null
     },
     {
       "question": "What is the terminating action for repetitive inspections in AD 2026-0135?",
       "in_scope": true,
-      "refused": true,
-      "answer": "I don't have that information in the provided documents.",
+      "refused": false,
+      "answer": "The terminating action is to perform the modification\u202f\u2014\u202fi.e., modify the affected part/aeroplane in accordance with the applicable modification Service Bulletin (SB).\u202fThis modification, when done per the SB instructions, terminates the required repetitive inspections.\u3010AD\u202f2021\u20110183R1, paragraphs\u202f(5)\u202fand\u202f(6)\u3011",
       "faithfulness": null,
       "relevancy": null
     },
@@ -267,7 +261,7 @@
       "question": "What is the effective date of EASA AD 2026-0135?",
       "in_scope": true,
       "refused": false,
-      "answer": "The effective date of EASA AD\u202f2026\u20110135 is\u202f06\u202fAugust\u202f2026\u3010source: EASA AD No.\u202f2026\u20110135, Modification paragraph (3) \u2013 \u201cWithin 12 months after\u202f06\u202fAugust\u202f2026\u202f[the effective date of the original issue of this AD]\u201d\u3011.",
+      "answer": "The effective date of EASA AD\u202f2026\u20110135 is 06\u202fAugust\u202f2026\u3010EASA AD No.:\u202f2026\u20110135, Modification paragraph (3) \u2013 \u201cWithin 12\u202fmonths after\u202f06\u202fAugust\u202f2026\u202f[the effective date of the original issue of this AD]\u201d\u3011.",
       "faithfulness": null,
       "relevancy": null
     },
@@ -275,7 +269,7 @@
       "question": "When did NASA's Prognostics Center of Excellence establish its data repository?",
       "in_scope": true,
       "refused": false,
-      "answer": "NASA\u2019s Prognostics Center of Excellence established its data repository in **2007** (Saxena &\u202fGoebel, 2008).",
+      "answer": "NASA\u2019s Prognostics Center of Excellence established its data repository in\u202f2007\u3010Context: \u201cthe Prognostics Center of Excellence (PCoE) at NASA\u2019s Ames Research Center established a prognostics data repository back in 2007 (Saxena &\u202fGoebel,\u202f2008).\u3011",
       "faithfulness": null,
       "relevancy": null
     },
@@ -283,7 +277,7 @@
       "question": "What thrust class engine does C-MAPSS simulate and in what environment?",
       "in_scope": true,
       "refused": false,
-      "answer": "C\u2011MAPSS simulates a turbofan engine of the\u202f90,000\u202flb thrust class and the tool is coded in the\u202fMATLAB\u2011Simulink\u202fenvironment\u3010Frederick et\u202fal.,\u202f2007, p.\u202f?\u3011.",
+      "answer": "C\u2011MAPSS simulates a turbofan engine of the\u202f90,000\u202flb thrust class and the tool is coded in the\u202fMATLAB\u2011Simulink\u202fenvironment\u3010Frederick et\u202fal.,\u202f2007, User\u2019s guide for C\u2011MAPSS, p.\u202f?\u3011.",
       "faithfulness": null,
       "relevancy": null
     },
@@ -291,7 +285,7 @@
       "question": "How many fault modes, operating conditions and train units does C-MAPSS dataset 1 have?",
       "in_scope": true,
       "refused": false,
-      "answer": "C\u2011MAPSS dataset\u202f#1 contains **1 fault mode**, **1 operating condition**, and **100 train units** (Table\u202f1, ANNUAL CONFERENCE OF THE PROGNOSTICS AND HEALTH MANAGEMENT SOCIETY\u202f2014).",
+      "answer": "C\u2011MAPSS dataset\u202f#1 contains **1 fault mode**, **1 operating condition**, and **100 train units**\u3010Table\u202f1\u3011.",
       "faithfulness": null,
       "relevancy": null
     },
@@ -299,7 +293,7 @@
       "question": "How many unique publications were reviewed in the C-MAPSS survey?",
       "in_scope": true,
       "refused": false,
-      "answer": "Forty unique publications were reviewed in the C\u2011MAPSS survey\u3010source: provided context, paragraph stating \u201cThis resulted in forty unique publications that were then considered for review and analysis in this work.\u201d\u3011",
+      "answer": "Forty unique publications were reviewed in the C\u2011MAPSS survey\u3010source: provided context, lines stating \u201cThis resulted in forty unique publications that were then considered for review and analysis in this work.\u201d\u3011",
       "faithfulness": null,
       "relevancy": null
     },
@@ -307,7 +301,7 @@
       "question": "Which C-MAPSS dataset is used most and why?",
       "in_scope": true,
       "refused": false,
-      "answer": "The most\u2011used C\u2011MAPSS dataset is **dataset\u202f#1** (it accounts for about 55\u202f%\u201370\u202f% of all uses). It is favored because it is the most frequently employed source for developing data\u2011driven prognostic algorithms and machine\u2011learning/pattern\u2011recognition tools, making it the preferred choice for researchers. \u3010Context, page\u202f3\u20111\u3011",
+      "answer": "The most\u2011used C\u2011MAPSS dataset is **dataset\u202f#1**, which accounts for roughly 55\u202f% (about 70\u202f% in some counts) of all citations. It is favored because it is the primary dataset that researchers rely on when developing data\u2011driven prognostic algorithms and machine\u2011learning/pattern\u2011recognition tools.\u3010source: provided context, page\u202f3\u20114\u3011",
       "faithfulness": null,
       "relevancy": null
     },
@@ -315,7 +309,7 @@
       "question": "Which uncertainty theory was most popular in C-MAPSS publications?",
       "in_scope": true,
       "refused": false,
-      "answer": "The most popular uncertainty theory used in C\u2011MAPSS publications was **probability theory**\u3010Annual Conference of the Prognostics and Health Management Society 2014, Table\u202f4\u3011.",
+      "answer": "The most popular uncertainty theory used in C\u2011MAPSS publications is **probability theory**\u3010Annual Conference of the Prognostics and Health Management Society 2014, Table\u202f4\u3011.",
       "faithfulness": null,
       "relevancy": null
     },
@@ -323,7 +317,7 @@
       "question": "What performance measure was most widely used in C-MAPSS prognostics publications?",
       "in_scope": true,
       "refused": false,
-      "answer": "The most widely used performance measure was the **PHM08 Score** (used in 10 of the 40 publications)\u3010source: Table\u202f5, performance measures, page\u202f?\u3011.",
+      "answer": "The most widely used performance measure was the **PHM08 Score** (used in 10 of the 40 publications)\u3010source: Table\u202f5, performance measures, page\u202f?\u3011",
       "faithfulness": null,
       "relevancy": null
     },
@@ -331,7 +325,7 @@
       "question": "Which sensor subset was most commonly selected for C-MAPSS?",
       "in_scope": true,
       "refused": false,
-      "answer": "The most commonly selected sensor subset for the C\u2011MAPSS datasets was sensors **7,\u202f8,\u202f9,\u202f12,\u202f16,\u202f17,\u202f20**\u3010provided context\u3011.",
+      "answer": "The most commonly selected sensor subset for the C\u2011MAPSS datasets was sensors\u202f7,\u202f8,\u202f9,\u202f12,\u202f16,\u202f17, and\u202f20\u3010provided context\u3011.",
       "faithfulness": null,
       "relevancy": null
     },
@@ -363,7 +357,7 @@
       "question": "What does the A350 main landing gear AD require?",
       "in_scope": false,
       "refused": false,
-      "answer": "The A350 main\u2011landing\u2011gear Airworthiness Directive (EASA AD\u202f2021\u20110183) requires that each affected part be inspected repeatedly with a general visual inspection (GVI); any findings must be addressed by performing the applicable corrective action(s)\u202f\u3010source: provided context, AD\u202f2021\u20110183 description\u3011",
+      "answer": "The A350 main\u2011landing\u2011gear AD mandates that operators perform **repetitive general visual inspections (GVI) of every affected part** and, depending on what is found, carry out the **applicable corrective action(s)**.\u3010Context: \u201cEASA issued AD\u202f2021\u20110183 to require repetitive general visual inspections (GVI) of each affected part and, depending on findings, accomplishment of applicable corrective action(s).\u201d\u3011",
       "faithfulness": null,
       "relevancy": null
     },

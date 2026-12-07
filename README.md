@@ -109,7 +109,7 @@ eval_retrieval.py         retrieval evaluation
 
 - Short, bare queries (e.g. "36 months") retrieve worse than full questions: phrasing matters, not only chunking.
 - Boilerplate repeated across Airworthiness Directives can outrank the chunk that holds the answer.
-- 6 of 40 in-scope questions are still refused, and 1 of 6 out-of-scope questions is answered.
+- 6 of 40 in-scope questions are still refused, and 1 of 6 out-of-scope questions is answered. Generation is not fully deterministic: two runs gave the same totals, but one refused question differed.
 - Small corpus (5 documents) and evaluation set (46 questions): differences of a few points are within noise.
 - Research prototype: always use the current revision of a directive from the official EASA source.
 
