@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+.venv-eval
+.env
+data/
+_site/
+experiments/hallucination/data/
+experiments/hallucination/results/
+**/__pycache__
+*.egg-info
+.pytest_cache

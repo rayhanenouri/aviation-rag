@@ -87,6 +87,7 @@ cp .env.example .env            # add GROQ_API_KEY (free at console.groq.com)
 python ingest.py                # builds the index from docs/
 streamlit run app.py            # web interface
 make demo                       # guided tour, interactive (demo/app.py)
+make demo-docker                # same, in the Docker image (CPU-only torch, index built in)
 pytest                          # unit and protocol tests, no API key needed
 ```
 
