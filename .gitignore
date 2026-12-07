@@ -1,6 +1,5 @@
 .venv/
 venv/
-docs/
 data/
 __pycache__/
 *.pyc
@@ -14,3 +13,5 @@ __pycache__/
 *.egg-info/
 .venv-eval/
 !experiments/hallucination/data/
+CLAUDE.md
+.claude/
