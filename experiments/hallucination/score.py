@@ -14,6 +14,7 @@ Usage:
 import argparse
 import asyncio
 import math
+import sys
 import time
 import warnings
 
@@ -40,6 +41,13 @@ DATASETS = {
 MAX_RETRIES = 6
 # rate limits and network hiccups are retried; anything else (bad JSON, schema errors) is recorded
 TRANSIENT = ("429", "rate", "disconnected", "timeout", "timed out", "503", "502", "connection")
+# a daily quota does not recover within the retry window: stop and resume after the reset
+DAILY_QUOTA = ("tokens per day", "(tpd)", "requests per day", "(rpd)")
+EXIT_DAILY_QUOTA = 75  # EX_TEMPFAIL: rerun the same command later, finished scores are kept
+
+
+class DailyQuotaExhausted(RuntimeError):
+    """The judge provider's daily limit is reached; further calls would only record errors."""
 
 
 def load_samples(dataset: str):
@@ -121,6 +129,8 @@ def score_with_retry(scorer: Scorer, metric: str, sample: dict):
             return float(value), None
         except Exception as error:
             text = f"{type(error).__name__}: {error}"
+            if any(s in text.lower() for s in DAILY_QUOTA):
+                raise DailyQuotaExhausted(text[:200]) from error
             if any(s in text.lower() for s in TRANSIENT) and attempt < MAX_RETRIES - 1:
                 wait = 20 * (attempt + 1)
                 print(f"    transient error ({text[:60]}), retrying in {wait}s")
@@ -173,7 +183,11 @@ def main() -> None:
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
     default = HALLUCINATION_METRICS if args.dataset == "perturbed" else tuple(METRICS)
-    run(args.dataset, args.metrics or default, args.judge, args.limit)
+    try:
+        run(args.dataset, args.metrics or default, args.judge, args.limit)
+    except DailyQuotaExhausted as error:
+        print(f"daily judge quota reached, stopping ({error}). Rerun later to resume.")
+        sys.exit(EXIT_DAILY_QUOTA)
 
 
 if __name__ == "__main__":

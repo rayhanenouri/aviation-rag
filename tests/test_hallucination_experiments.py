@@ -73,3 +73,38 @@ def test_spearman_handles_ties_and_constant_input():
 def test_cohen_kappa():
     assert cohen_kappa([True, False, True, False], [True, False, True, False]) == 1.0
     assert cohen_kappa([True, True, False, False], [True, False, True, False]) == 0.0
+
+
+def test_daily_quota_stops_the_run_instead_of_recording_errors(monkeypatch):
+    import pytest
+
+    from experiments.hallucination import score
+
+    class QuotaScorer:
+        calls = 0
+
+        def score(self, metric, sample):
+            self.calls += 1
+            raise RuntimeError("Error code: 429 - Rate limit reached on tokens per day (TPD)")
+
+    scorer = QuotaScorer()
+    monkeypatch.setattr(score.time, "sleep", lambda s: None)
+    with pytest.raises(score.DailyQuotaExhausted):
+        score.score_with_retry(scorer, "ragas_faithfulness", {})
+    assert scorer.calls == 1  # no retries burned on a limit that resets tomorrow
+
+
+def test_per_minute_rate_limit_is_retried(monkeypatch):
+    from experiments.hallucination import score
+
+    class FlakyScorer:
+        calls = 0
+
+        def score(self, metric, sample):
+            self.calls += 1
+            if self.calls == 1:
+                raise RuntimeError("Error code: 429 - Rate limit reached on tokens per minute")
+            return 0.8
+
+    monkeypatch.setattr(score.time, "sleep", lambda s: None)
+    assert score.score_with_retry(FlakyScorer(), "ragas_faithfulness", {}) == (0.8, None)
