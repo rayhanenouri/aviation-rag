@@ -16,12 +16,24 @@ Retrieval-augmented generation for aviation maintenance documentation (EASA AD, 
 
 Current limitation: 35% false refusal rate.
 
+## Retrieval Experiments
+
+Compared three retrieval setups on 40 labelled questions (`eval_retrieval.py`, results in `retrieval_results.json`):
+
+| Setup | Hit@1 | Hit@5 | MRR | Median latency |
+|-------|-------|-------|-----|----------------|
+| Dense (baseline) | 42.5% | 70% | 0.51 | 17 ms |
+| Hybrid (BM25 + embeddings) | 47.5% | 85% | 0.63 | 16 ms |
+| Hybrid + Cross-Encoder reranking | 55% | 95% | 0.69 | 432 ms |
+
+Reranker: `cross-encoder/ms-marco-MiniLM-L-6-v2` over a pool of 20 candidates.
+
 ## Architecture
 
 ```
 PDFs → Document Loader → Text Splitter (500 chars)
   → Embeddings (all-MiniLM-L6-v2) → ChromaDB
-  → Hybrid Retrieval (BM25 + semantic, Top-K=5)
+  → Dense retrieval (Top-K=5)
   → LLM (Groq gpt-oss-120b, temp=0.1) → Answer + Sources
 ```
 
@@ -101,7 +113,7 @@ aviation-rag/
 ## Next Steps
 
 See [future_improvements.md](future_improvements.md):
-- Reranking (reduce false refusals)
+- Move hybrid + reranking retrieval (validated above) into the live pipeline to reduce false refusals
 - LangSmith tracing
 - FastAPI REST backend
 - Docker containerization
