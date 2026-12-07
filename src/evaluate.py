@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 import time
 
@@ -106,22 +107,28 @@ def run_evaluation(use_judge: bool = True):
     print(
         f"Questions             : {len(rows)} ({len(in_scope)} in-scope, {len(out_of_scope)} out-of-scope)"
     )
-    print(f"Generator / judge     : groq gpt-oss-120b / {JUDGE_MODEL}")
-    print(
-        f"Faithfulness          : mean {faith['mean']}, {faith['passed']}/{faith['scored']} at >= {FAITHFULNESS_PASS}"
-    )
-    print(
-        f"Answer relevancy      : mean {relev['mean']}, {relev['passed']}/{relev['scored']} at >= {RELEVANCY_PASS}"
-    )
+    print(f"Generator / judge     : groq gpt-oss-120b / {JUDGE_MODEL if use_judge else 'none'}")
+    if use_judge:
+        print(
+            f"Faithfulness          : mean {faith['mean']}, {faith['passed']}/{faith['scored']} at >= {FAITHFULNESS_PASS}"
+        )
+        print(
+            f"Answer relevancy      : mean {relev['mean']}, {relev['passed']}/{relev['scored']} at >= {RELEVANCY_PASS}"
+        )
     print(f"Out-of-scope refused  : {correct_refusals}/{len(out_of_scope)}")
     print(f"In-scope wrongly refused: {false_refusals}/{len(in_scope)}")
 
     report = {
         "questions": len(rows),
         "llm_generation": "groq/gpt-oss-120b",
-        "llm_judge": JUDGE_MODEL,
-        "faithfulness": faith,
-        "answer_relevancy": relev,
+        # without --judge the report must not suggest judge metrics were computed
+        "llm_judge": JUDGE_MODEL if use_judge else None,
+        "faithfulness": faith if use_judge else "not run (--no-judge)",
+        "answer_relevancy": relev if use_judge else "not run (--no-judge)",
+        "git_sha": subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True
+        ).stdout.strip(),
+        "run_at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
         "out_of_scope_refused": f"{correct_refusals}/{len(out_of_scope)}",
         "in_scope_wrongly_refused": f"{false_refusals}/{len(in_scope)}",
         "per_question": rows,
