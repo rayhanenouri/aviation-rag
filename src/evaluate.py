@@ -1,45 +1,21 @@
 import json
-import os
 import sys
 import time
 
 from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric
-from deepeval.models import DeepEvalBaseLLM
 from deepeval.test_case import LLMTestCase
-from google import genai
-from pydantic import BaseModel
 
+from experiments.hallucination.judges import GroqJudge
 from src.rag_pipeline import AviationRAG
 from src.vector_store import AviationVectorStore
 
 REFUSAL_PHRASE = "don't have that information"
 FAITHFULNESS_PASS = 0.7  # stricter, an unsupported claim in maintenance data is a safety issue
 RELEVANCY_PASS = 0.5
-PAUSE_SECONDS = 2  # stay under the gemini free-tier rate limit
+PAUSE_SECONDS = 2  # stay under the judge free-tier rate limit
+# judge from a different model family than the generator (gpt-oss-120b), same as the experiments
+JUDGE_MODEL = "qwen/qwen3.8-27b"
 TOP_K = 5  # same number of chunks the pipeline sends to the llm
-
-
-class GeminiJudge(DeepEvalBaseLLM):
-    """Gemini as external judge, a different model family from the groq generator."""
-
-    def __init__(self):
-        api_key = os.getenv("GEMINI_API_KEY")
-        if not api_key:
-            raise ValueError("GEMINI_API_KEY not found, it is needed for evaluation.")
-        self.client = genai.Client(api_key=api_key)
-
-    def load_model(self):
-        return self.client
-
-    def generate(self, prompt: str, schema: BaseModel = None) -> str:
-        interaction = self.client.interactions.create(model="gemini-3.5-flash", input=prompt)
-        return interaction.output_text
-
-    async def a_generate(self, prompt: str, schema: BaseModel = None) -> str:
-        return self.generate(prompt)
-
-    def get_model_name(self) -> str:
-        return "gemini-3.5-flash"
 
 
 def is_refusal(answer: str) -> bool:
@@ -76,9 +52,9 @@ def run_evaluation(use_judge: bool = True):
     vs.load_existing()
     rag = AviationRAG(vs)
 
-    # gemini free tier allows ~20 calls a day, so refusal checks can run without the judge
+    # --no-judge runs refusal checks only, without any judge call
     if use_judge:
-        judge = GeminiJudge()
+        judge = GroqJudge(JUDGE_MODEL)
         faithfulness = FaithfulnessMetric(model=judge, threshold=FAITHFULNESS_PASS)
         relevancy = AnswerRelevancyMetric(model=judge, threshold=RELEVANCY_PASS)
 
@@ -130,7 +106,7 @@ def run_evaluation(use_judge: bool = True):
     print(
         f"Questions             : {len(rows)} ({len(in_scope)} in-scope, {len(out_of_scope)} out-of-scope)"
     )
-    print(f"Generator / judge     : groq gpt-oss-120b / gemini-3.5-flash")
+    print(f"Generator / judge     : groq gpt-oss-120b / {JUDGE_MODEL}")
     print(
         f"Faithfulness          : mean {faith['mean']}, {faith['passed']}/{faith['scored']} at >= {FAITHFULNESS_PASS}"
     )
@@ -143,7 +119,7 @@ def run_evaluation(use_judge: bool = True):
     report = {
         "questions": len(rows),
         "llm_generation": "groq/gpt-oss-120b",
-        "llm_judge": "gemini-3.5-flash",
+        "llm_judge": JUDGE_MODEL,
         "faithfulness": faith,
         "answer_relevancy": relev,
         "out_of_scope_refused": f"{correct_refusals}/{len(out_of_scope)}",

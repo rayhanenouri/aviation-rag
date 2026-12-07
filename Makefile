@@ -27,10 +27,10 @@ run:
 	streamlit run app.py
 
 eval:
-	python src/evaluate.py
+	python -m src.evaluate
 
 eval-fast:
-	python src/evaluate.py --no-judge
+	python -m src.evaluate --no-judge
 
 format:
 	black src/ app.py ingest.py
