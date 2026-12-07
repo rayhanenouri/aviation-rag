@@ -1,18 +1,19 @@
-import streamlit as st
-import plotly.graph_objects as go
 import time
 from pathlib import Path
 
+import plotly.graph_objects as go
+import streamlit as st
 
 st.set_page_config(
     page_title="Aviation Maintenance Intelligence",
     page_icon="✈",
     layout="wide",
-    initial_sidebar_state="collapsed"
+    initial_sidebar_state="collapsed",
 )
 
 # ife display inspired design system with jetbrains mono
-st.markdown("""
+st.markdown(
+    """
 <style>
     @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
@@ -251,20 +252,23 @@ st.markdown("""
         font-family: 'JetBrains Mono', monospace;
     }
 </style>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True,
+)
 
 
 @st.cache_resource
 def load_pipeline():
     """cache rag pipeline to avoid reloading on every interaction"""
     import time
-    from src.vector_store import AviationVectorStore
+
     from src.rag_pipeline import AviationRAG
+    from src.vector_store import AviationVectorStore
 
     start = time.time()
-    print("\n" + "="*60)
+    print("\n" + "=" * 60)
     print("INITIALIZING AVIATION MAINTENANCE INTELLIGENCE...")
-    print("="*60)
+    print("=" * 60)
 
     vs = AviationVectorStore()
     vs.load_existing()
@@ -272,7 +276,7 @@ def load_pipeline():
 
     elapsed = time.time() - start
     print(f"✓ Pipeline loaded in {elapsed:.2f}s")
-    print("="*60 + "\n")
+    print("=" * 60 + "\n")
 
     return rag
 
@@ -283,22 +287,17 @@ def get_system_status(vector_store):
         chunk_count = vector_store.vector_store._collection.count()
         all_data = vector_store.vector_store.get()
         unique_files = set()
-        for metadata in all_data['metadatas']:
-            unique_files.add(metadata['source_file'])
+        for metadata in all_data["metadatas"]:
+            unique_files.add(metadata["source_file"])
 
         return {
-            'chunk_count': chunk_count,
-            'document_count': len(unique_files),
-            'embedding_model': 'all-MiniLM-L6-v2',
-            'llm_model': 'gpt-oss-120b (groq)'
+            "chunk_count": chunk_count,
+            "document_count": len(unique_files),
+            "embedding_model": "all-MiniLM-L6-v2",
+            "llm_model": "gpt-oss-120b (groq)",
         }
     except Exception as e:
-        return {
-            'chunk_count': 0,
-            'document_count': 0,
-            'embedding_model': 'N/A',
-            'llm_model': 'N/A'
-        }
+        return {"chunk_count": 0, "document_count": 0, "embedding_model": "N/A", "llm_model": "N/A"}
 
 
 def create_radar_chart(sources):
@@ -309,12 +308,12 @@ def create_radar_chart(sources):
 
     for i, source in enumerate(sources, 1):
         # shorten filename for readability on radar axes
-        filename = source['file'].replace('.pdf', '')
+        filename = source["file"].replace(".pdf", "")
         if len(filename) > 15:
-            filename = filename[:12] + '...'
+            filename = filename[:12] + "..."
         label = f"{filename} p{source['page']}"
         categories.append(label)
-        scores.append(source['similarity_score'])
+        scores.append(source["similarity_score"])
 
     # close the radar loop
     categories_loop = categories + [categories[0]]
@@ -322,15 +321,17 @@ def create_radar_chart(sources):
 
     fig = go.Figure()
 
-    fig.add_trace(go.Scatterpolar(
-        r=scores_loop,
-        theta=categories_loop,
-        fill='toself',
-        fillcolor='rgba(0, 180, 216, 0.15)',
-        line=dict(color='#00b4d8', width=2),
-        marker=dict(color='#00b4d8', size=6),
-        name='Similarity'
-    ))
+    fig.add_trace(
+        go.Scatterpolar(
+            r=scores_loop,
+            theta=categories_loop,
+            fill="toself",
+            fillcolor="rgba(0, 180, 216, 0.15)",
+            line=dict(color="#00b4d8", width=2),
+            marker=dict(color="#00b4d8", size=6),
+            name="Similarity",
+        )
+    )
 
     fig.update_layout(
         polar=dict(
@@ -338,30 +339,30 @@ def create_radar_chart(sources):
                 visible=True,
                 range=[0, 100],
                 showticklabels=True,
-                tickfont=dict(size=9, color='#6b8caa', family='JetBrains Mono'),
-                gridcolor='#1a2744',
-                gridwidth=1
+                tickfont=dict(size=9, color="#6b8caa", family="JetBrains Mono"),
+                gridcolor="#1a2744",
+                gridwidth=1,
             ),
             angularaxis=dict(
-                tickfont=dict(size=9, color='#e0e8f0', family='JetBrains Mono'),
-                gridcolor='#1a2744',
-                gridwidth=1
+                tickfont=dict(size=9, color="#e0e8f0", family="JetBrains Mono"),
+                gridcolor="#1a2744",
+                gridwidth=1,
             ),
-            bgcolor='#08090f'
+            bgcolor="#08090f",
         ),
         showlegend=False,
         title=dict(
-            text='SOURCE RELEVANCE ANALYSIS',
-            font=dict(size=10, color='#6b8caa', family='JetBrains Mono'),
+            text="SOURCE RELEVANCE ANALYSIS",
+            font=dict(size=10, color="#6b8caa", family="JetBrains Mono"),
             x=0.5,
-            xanchor='center',
+            xanchor="center",
             y=0.98,
-            yanchor='top'
+            yanchor="top",
         ),
-        paper_bgcolor='#08090f',
-        plot_bgcolor='#08090f',
+        paper_bgcolor="#08090f",
+        plot_bgcolor="#08090f",
         margin=dict(l=60, r=60, t=60, b=60),
-        height=400
+        height=400,
     )
 
     return fig
@@ -373,12 +374,15 @@ with st.spinner("INITIALIZING AVIATION MAINTENANCE INTELLIGENCE..."):
     status = get_system_status(rag.vector_store)
 
 # header section with ife display style
-st.markdown(f"""
+st.markdown(
+    f"""
 <div class="header-container">
     <div class="header-title">AVIATION MAINTENANCE INTELLIGENCE</div>
     <div class="header-stats">{status['chunk_count']} CHUNKS INDEXED  |  {status['llm_model']}  |  {status['embedding_model']}</div>
 </div>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True,
+)
 
 # query section
 st.markdown('<div class="section-label">QUERY</div>', unsafe_allow_html=True)
@@ -387,7 +391,7 @@ query_text = st.text_area(
     "query_input",
     height=120,
     placeholder="enter maintenance query...",
-    label_visibility="collapsed"
+    label_visibility="collapsed",
 )
 
 submit_button = st.button("Submit Query")
@@ -397,12 +401,15 @@ if submit_button and query_text:
     # custom processing indicator instead of default spinner
     processing_placeholder = st.empty()
     with processing_placeholder.container():
-        st.markdown("""
+        st.markdown(
+            """
         <div class="processing-container">
             <div class="processing-pulse"></div>
         </div>
         <div class="processing-text">PROCESSING QUERY</div>
-        """, unsafe_allow_html=True)
+        """,
+            unsafe_allow_html=True,
+        )
 
     # execute query
     result = rag.query(query_text)
@@ -415,50 +422,59 @@ if submit_button and query_text:
     processing_placeholder.empty()
 
     # display radar chart
-    if result['sources']:
+    if result["sources"]:
         st.markdown('<div style="margin-top: 32px; margin-bottom: 32px;">', unsafe_allow_html=True)
-        radar_chart = create_radar_chart(result['sources'])
-        st.plotly_chart(radar_chart, use_container_width=True, config={'displayModeBar': False})
-        st.markdown('</div>', unsafe_allow_html=True)
+        radar_chart = create_radar_chart(result["sources"])
+        st.plotly_chart(radar_chart, use_container_width=True, config={"displayModeBar": False})
+        st.markdown("</div>", unsafe_allow_html=True)
 
     # display answer
     st.markdown('<div class="section-label">RESPONSE</div>', unsafe_allow_html=True)
 
-    st.markdown(f"""
+    st.markdown(
+        f"""
     <div class="answer-card">
         <p>{result['answer']}</p>
     </div>
-    """, unsafe_allow_html=True)
+    """,
+        unsafe_allow_html=True,
+    )
 
     # display sources
     st.markdown('<div class="section-label">SOURCE DOCUMENTS</div>', unsafe_allow_html=True)
 
-    for i, source in enumerate(result['sources']):
+    for i, source in enumerate(result["sources"]):
         # plain container without expander to avoid arrow icons
         with st.container():
             # source header
-            label = f"[{i+1}]  {source['file']}  ·  PAGE {source['page']}  ·  {source['document_type']}"
-            st.markdown(f"""
+            label = (
+                f"[{i+1}]  {source['file']}  ·  PAGE {source['page']}  ·  {source['document_type']}"
+            )
+            st.markdown(
+                f"""
             <div style="background-color: #0d1117; border: 1px solid #1a2744; padding: 12px; margin-bottom: 8px;">
                 <div style="color: #e0e8f0; font-size: 11px; font-family: 'JetBrains Mono', monospace;">
                     {label}
                 </div>
             </div>
-            """, unsafe_allow_html=True)
+            """,
+                unsafe_allow_html=True,
+            )
 
             # relevance indicator bar
-            score = source['similarity_score']
+            score = source["similarity_score"]
             st.caption(f"RELEVANCE: {score:.0f}%")
             st.progress(score / 100.0)
 
             # source content as plain readable text
-            st.text(source['content'])
+            st.text(source["content"])
 
 elif submit_button and not query_text:
     st.warning("query field required")
 
 # footer
-st.markdown("""
+st.markdown(
+    """
 <div class="footer-container">
     <div class="footer-text">
         AVIATION MAINTENANCE INTELLIGENCE<br>
@@ -466,4 +482,6 @@ st.markdown("""
         Rayhane Nouri · ENSIT Tunisia
     </div>
 </div>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True,
+)

@@ -1,8 +1,9 @@
 from pathlib import Path
 from typing import List
+
 from langchain_community.document_loaders import PyPDFLoader
-from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
 class AviationDocumentLoader:
@@ -15,7 +16,7 @@ class AviationDocumentLoader:
             chunk_size=512,
             chunk_overlap=128,
             length_function=len,
-            separators=["\n\n", "\n", ". ", " ", ""]
+            separators=["\n\n", "\n", ". ", " ", ""],
         )
 
     def _determine_document_type(self, filename: str) -> str:
@@ -50,8 +51,8 @@ class AviationDocumentLoader:
                         "source_file": pdf_path.name,
                         "page_number": page_number,
                         "document_type": document_type,
-                        "chunk_index": len(chunks) + idx
-                    }
+                        "chunk_index": len(chunks) + idx,
+                    },
                 )
                 chunks.append(chunk)
 

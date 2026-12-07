@@ -1,9 +1,10 @@
 from pathlib import Path
-from typing import List, Optional, Dict, Any
-from langchain_huggingface import HuggingFaceEmbeddings
+from typing import Any, Dict, List, Optional
+
+import chromadb
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
-import chromadb
+from langchain_huggingface import HuggingFaceEmbeddings
 
 
 class AviationVectorStore:
@@ -17,7 +18,7 @@ class AviationVectorStore:
         self.embeddings = HuggingFaceEmbeddings(
             model_name="sentence-transformers/all-MiniLM-L6-v2",
             model_kwargs={"device": "cpu"},
-            encode_kwargs={"normalize_embeddings": True}
+            encode_kwargs={"normalize_embeddings": True},
         )
 
         self.vector_store = None
@@ -43,7 +44,7 @@ class AviationVectorStore:
             documents=documents,
             embedding=self.embeddings,
             client=client,
-            collection_name=self.collection_name
+            collection_name=self.collection_name,
         )
 
         # verify chunks were stored
@@ -68,9 +69,7 @@ class AviationVectorStore:
         client = chromadb.PersistentClient(path=str(self.persist_dir))
 
         self.vector_store = Chroma(
-            client=client,
-            embedding_function=self.embeddings,
-            collection_name=self.collection_name
+            client=client, embedding_function=self.embeddings, collection_name=self.collection_name
         )
 
         # verify collection loaded successfully
@@ -84,47 +83,32 @@ class AviationVectorStore:
         return self.vector_store
 
     def similarity_search(
-        self,
-        query: str,
-        k: int = 5,
-        filter: Optional[Dict[str, Any]] = None
+        self, query: str, k: int = 5, filter: Optional[Dict[str, Any]] = None
     ) -> List[Document]:
         """Search for semantically similar chunks with optional metadata filtering."""
         if self.vector_store is None:
-            raise RuntimeError("vector store not initialized. call load_existing or create_vector_store")
+            raise RuntimeError(
+                "vector store not initialized. call load_existing or create_vector_store"
+            )
 
         # filter example: {"document_type": "airworthiness_directive"}
-        return self.vector_store.similarity_search(
-            query=query,
-            k=k,
-            filter=filter
-        )
+        return self.vector_store.similarity_search(query=query, k=k, filter=filter)
 
     def similarity_search_with_score(
-        self,
-        query: str,
-        k: int = 5,
-        filter: Optional[Dict[str, Any]] = None
+        self, query: str, k: int = 5, filter: Optional[Dict[str, Any]] = None
     ) -> List[tuple[Document, float]]:
         """search with similarity scores for visualization purposes"""
         if self.vector_store is None:
             raise RuntimeError("vector store not initialized")
 
-        return self.vector_store.similarity_search_with_score(
-            query=query,
-            k=k,
-            filter=filter
-        )
+        return self.vector_store.similarity_search_with_score(query=query, k=k, filter=filter)
 
     def get_retriever(self, k: int = 5):
         """Return LangChain retriever interface for RAG chain integration."""
         if self.vector_store is None:
             raise RuntimeError("vector store not initialized")
 
-        return self.vector_store.as_retriever(
-            search_type="similarity",
-            search_kwargs={"k": k}
-        )
+        return self.vector_store.as_retriever(search_type="similarity", search_kwargs={"k": k})
 
 
 if __name__ == "__main__":
