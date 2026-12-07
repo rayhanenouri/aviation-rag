@@ -28,6 +28,37 @@ Compared three retrieval setups on 40 labelled questions (`eval_retrieval.py`, r
 
 Reranker: `cross-encoder/ms-marco-MiniLM-L-6-v2` over a pool of 20 candidates.
 
+## MCP Server
+
+The retrieval pipeline is also exposed as an [MCP](https://modelcontextprotocol.io) server, so agents and MCP clients (Claude Desktop, IDEs, agent frameworks) can search the documents and cite the exact page.
+
+| Tool | What it does |
+|------|--------------|
+| `search_aviation_docs(query, top_k=5)` | Hybrid retrieval + Cross-Encoder rerank; returns chunks with `source_file`, `page`, relevance `score`, `text` |
+| `list_documents()` | Indexed documents and their number of chunks |
+
+```bash
+aviation-rag-mcp                               # stdio (after pip install -e .)
+aviation-rag-mcp --transport streamable-http   # HTTP
+python -m mcp_server.demo_client               # starts the server and calls both tools
+pytest                                         # protocol tests with a fake retriever, no models needed
+```
+
+```
+search_aviation_docs('When was EASA AD 2024-0038 issued and when did it become effective?') ->
+  #1 easa_ad_a320.pdf p.1 (score 5.45): 'EASA AD No.: 2024-0038 ...'
+  #2 easa_ad_a320.pdf p.2 (score 4.88): 'this development EASA issued EASA AD 2021-0183R1 ...'
+  #3 easa_ad_a320.pdf p.1 (score 4.86): 'Issued: 05 February 2024 ...'
+```
+
+Design: the tools wrap the same `HybridRetriever` the app uses (no duplicated logic); the retriever is injected into `build_server()` so tests run without models; models load on the first tool call; tools are annotated read-only; logs go to stderr so stdout carries only protocol messages.
+
+Claude Desktop config:
+
+```json
+{ "mcpServers": { "aviation-rag": { "command": "/path/to/aviation-rag/.venv/bin/aviation-rag-mcp" } } }
+```
+
 ## Architecture
 
 ```
