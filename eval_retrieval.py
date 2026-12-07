@@ -1,14 +1,16 @@
 import json
 import re
 import time
+
 import numpy as np
 from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder
+
 from src.vector_store import AviationVectorStore
 
-TOP_K = 5          # same number of chunks the pipeline sends to the llm
-CANDIDATES = 20    # wider pool so hybrid and reranker have something to reorder
-RRF_K = 60         # common default for reciprocal rank fusion
+TOP_K = 5  # same number of chunks the pipeline sends to the llm
+CANDIDATES = 20  # wider pool so hybrid and reranker have something to reorder
+RRF_K = 60  # common default for reciprocal rank fusion
 RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
 
@@ -73,7 +75,14 @@ def summarize(ranks):
     hit1 = sum(1 for r in ranks if r == 1)
     hit5 = sum(1 for r in ranks if r is not None)
     mrr = sum(1.0 / r for r in ranks if r is not None) / n
-    return {"hit@1": hit1 / n, "hit@1_count": hit1, "hit@5": hit5 / n, "hit@5_count": hit5, "mrr": mrr, "n": n}
+    return {
+        "hit@1": hit1 / n,
+        "hit@1_count": hit1,
+        "hit@5": hit5 / n,
+        "hit@5_count": hit5,
+        "mrr": mrr,
+        "n": n,
+    }
 
 
 def run():
@@ -96,9 +105,15 @@ def run():
             start = time.perf_counter()
             ranking = retrieve(q["question"])
             latencies.append((time.perf_counter() - start) * 1000)
-            ranks.append(retrievers.rank_of_expected(ranking, q["expected_file"], q["expected_page"]))
+            ranks.append(
+                retrievers.rank_of_expected(ranking, q["expected_file"], q["expected_page"])
+            )
 
-        results[name] = {**summarize(ranks), "median_ms": float(np.median(latencies)), "ranks": ranks}
+        results[name] = {
+            **summarize(ranks),
+            "median_ms": float(np.median(latencies)),
+            "ranks": ranks,
+        }
 
     print(f"\n{len(questions)} in-scope questions, correct page must appear in top {TOP_K}\n")
     print(f"{'setup':<20}{'hit@1':>14}{'hit@5':>14}{'mrr':>8}{'median ms':>12}")
@@ -113,8 +128,16 @@ def run():
     for name, r in results.items():
         if name == "dense (baseline)":
             continue
-        fixed = [q["question"] for q, b, x in zip(questions, baseline, r["ranks"]) if b is None and x is not None]
-        broke = [q["question"] for q, b, x in zip(questions, baseline, r["ranks"]) if b is not None and x is None]
+        fixed = [
+            q["question"]
+            for q, b, x in zip(questions, baseline, r["ranks"])
+            if b is None and x is not None
+        ]
+        broke = [
+            q["question"]
+            for q, b, x in zip(questions, baseline, r["ranks"])
+            if b is not None and x is None
+        ]
         error_analysis[name] = {"fixed": fixed, "broke": broke}
         print(f"\n{name} vs baseline: fixed {len(fixed)}, broke {len(broke)}")
         for q in fixed:
@@ -122,7 +145,9 @@ def run():
         for q in broke:
             print(f"  broke: {q}")
 
-    still_missed = [q["question"] for q, x in zip(questions, results["hybrid + rerank"]["ranks"]) if x is None]
+    still_missed = [
+        q["question"] for q, x in zip(questions, results["hybrid + rerank"]["ranks"]) if x is None
+    ]
     print(f"\nstill missed by best setup: {len(still_missed)}")
     for q in still_missed:
         print(f"  {q}")
