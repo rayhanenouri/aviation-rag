@@ -38,6 +38,7 @@ dependencies = [
     "datasets==3.2.0",
     "google-genai==2.24.0",
     "rank-bm25==0.2.2",
+    "mcp>=2.0",
 ]
 
 [project.optional-dependencies]
@@ -45,8 +46,12 @@ dev = [
     "black",
     "isort",
     "pytest",
+    "pytest-asyncio",
     "pytest-cov",
 ]
+
+[project.scripts]
+aviation-rag-mcp = "mcp_server.server:main"
 
 [project.urls]
 Homepage = "https://github.com/rayhanenouri/aviation-rag"
@@ -60,3 +65,8 @@ target-version = ['py312']
 [tool.isort]
 profile = "black"
 line_length = 100
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+testpaths = ["tests"]
