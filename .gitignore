@@ -15,3 +15,4 @@ __pycache__/
 !experiments/hallucination/data/
 CLAUDE.md
 .claude/
+_site/

@@ -6,6 +6,8 @@
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 
+**[Guided demo](https://rayhanenouri.github.io/aviation-rag/)**: four questions showing exact-identifier lookup, table facts, dense vs hybrid retrieval and refusal, with the sources each answer used.
+
 Maintenance engineers search long regulatory PDFs (AMM/CMM, Airworthiness Directives) by hand. I saw this during my internship at Tunisair Technics (EASA Part-145) and built this assistant to answer such questions with the exact source page, and to say "I don't have that information" instead of guessing.
 
 ## Key results
@@ -84,6 +86,7 @@ cp .env.example .env            # add GROQ_API_KEY (free at console.groq.com)
 
 python ingest.py                # builds the index from docs/
 streamlit run app.py            # web interface
+make demo                       # guided tour, interactive (demo/app.py)
 pytest                          # unit and protocol tests, no API key needed
 ```
 
@@ -92,6 +95,7 @@ pytest                          # unit and protocol tests, no API key needed
 ```
 src/                      pipeline: loading, vector store, hybrid retriever, RAG, evaluation
 mcp_server/               MCP server and demo client
+demo/                     guided tour: live app, recorder, static site for GitHub Pages
 experiments/hallucination judge validation, DeepEval vs RAGAS, retrieval ablation
 scripts/                  latency benchmark, manual smoke checks
 tests/                    pytest suite (runs in CI)

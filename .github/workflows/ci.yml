@@ -24,10 +24,10 @@ jobs:
         pip install -r requirements.txt
 
     - name: Check code formatting (black)
-      run: black --check src/ mcp_server/ experiments/ scripts/ tests/ app.py ingest.py eval_retrieval.py
+      run: black --check src/ mcp_server/ experiments/ scripts/ demo/ tests/ app.py ingest.py eval_retrieval.py
 
     - name: Check import sorting (isort)
-      run: isort --check-only src/ mcp_server/ experiments/ scripts/ tests/ app.py ingest.py eval_retrieval.py
+      run: isort --check-only src/ mcp_server/ experiments/ scripts/ demo/ tests/ app.py ingest.py eval_retrieval.py
 
   test:
     runs-on: ubuntu-latest
